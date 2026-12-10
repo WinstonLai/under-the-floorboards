@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Jargon Glossary</title>
+  <meta name="description" content="Data engineering jargon translated into plain English with everyday analogies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="glossary" data-root="../">
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Tools</div>
+    <span class="eyebrow">Tool · Glossary</span>
+    <h1>Jargon, translated</h1>
+    <p class="lead">When a data engineer says "we need to backfill before the schema change breaks lineage", here's what they mean. Each term comes with a plain definition, an everyday analogy and why it matters to you.</p>
+  </div>
+</section>
+<div class="container">
+  <div class="glossary-controls">
+    <label for="g-search" class="visually-hidden">Search terms</label>
+    <input type="search" id="g-search" placeholder="Search terms, e.g. pipeline, real-time, PII…" autocomplete="off">
+    <div class="az" id="g-az" role="group" aria-label="Filter by letter"></div>
+  </div>
+  <p class="small muted" id="g-count" aria-live="polite" style="margin:12px 0 0"></p>
+  <div class="terms" id="g-terms"></div>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/data/glossary-data.js"></script>
+<script src="../assets/js/glossary.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request Estimator</title>
+  <meta name="description" content="Answer ten plain questions about a data request to see its complexity and the hidden work behind it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="estimator" data-root="../">
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Tools</div>
+    <span class="eyebrow">Tool · Request-to-reality estimator</span>
+    <h1>How big is my request, really?</h1>
+    <p class="lead">Answer ten plain-language questions. You'll see a complexity size, where the hidden work sits, and the questions worth settling before work starts. It's for planning conversations, not a quote. Your data engineers will refine it.</p>
+  </div>
+</section>
+
+<div class="container tool-layout">
+  <form id="est-form" onsubmit="return false">
+    <div class="field">
+      <label for="est-title">What's the request? <span class="muted small">(optional)</span></label>
+      <input type="text" id="est-title" placeholder="e.g. Weekly churn dashboard by region">
+    </div>
+    <div id="est-questions"></div>
+    <div class="toolbar"><button type="button" class="btn btn-ghost btn-sm" id="est-reset">Reset answers</button></div>
+  </form>
+
+  <div class="sticky">
+    <div class="card">
+      <div class="result-band">
+        <div class="band-badge band-S" id="est-badge">S</div>
+        <div>
+          <div class="small muted" id="est-answered">0 of 10 answered</div>
+          <h3 style="margin:2px 0" id="est-name">Small</h3>
+          <div class="small"><strong>Typical timeframe:</strong> <span id="est-range">a few days</span> <span class="illustrative">illustrative</span></div>
+        </div>
+      </div>
+      <div class="score-bar" aria-hidden="true"><div id="est-bar" style="width:0%"></div></div>
+      <p id="est-text" style="margin:10px 0 0" class="muted"></p>
+    </div>
+    <div class="chart-box" style="margin-top:16px">
+      <p class="chart-title">Where the hidden work sits</p>
+      <p class="chart-sub">Relative effort by area, from your answers <span class="illustrative">illustrative</span></p>
+      <div class="chart-canvas short"><canvas id="est-chart" aria-label="Bar chart of hidden effort by work area"></canvas></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:6px">Clarify these first</h3>
+      <ul class="clarify-list" id="est-clarify"><li>Answer a few questions to see what's worth settling up front.</li></ul>
+      <div class="toolbar" style="margin-top:16px">
+        <button type="button" class="btn btn-primary btn-sm" id="est-copy">Copy summary</button>
+        <a class="btn btn-ghost btn-sm" href="checklist.html">Turn into a full brief →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/data/estimator-questions.js"></script>
+<script src="../assets/js/estimator.js"></script>
+</body>
+</html>

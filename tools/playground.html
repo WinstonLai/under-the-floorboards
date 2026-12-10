@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trade-off Playground</title>
+  <meta name="description" content="Move the dials on a data request and see how build effort, running cost, risk and maintenance respond.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="playground" data-root="../">
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Tools</div>
+    <span class="eyebrow">Tool · Trade-off playground</span>
+    <h1>Move the dials, watch the costs</h1>
+    <p class="lead">Each dial is a choice you make when you request data. Turn them up and see how effort, cost, risk and upkeep react. It's a conversation starter, not a quote: the shapes are realistic, the numbers are <span class="illustrative">illustrative</span>.</p>
+    <div class="toolbar" style="margin-top:20px">
+      <span class="small muted" style="margin-right:4px">Try a preset:</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-preset="explore">Quick exploration</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-preset="board">Board KPI pack</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-preset="ops">Live operations monitor</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-preset="max">"Everything, now, perfect"</button>
+    </div>
+  </div>
+</section>
+
+<div class="container tool-layout">
+  <div id="dials"></div>
+  <div class="sticky">
+    <div class="chart-box">
+      <p class="chart-title">What your choices cost</p>
+      <p class="chart-sub">0 = trivial, 100 = very heavy <span class="illustrative">illustrative</span></p>
+      <div class="chart-canvas"><canvas id="pg-chart" aria-label="Bar chart of build effort, running cost, risk and maintenance for the current settings"></canvas></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:4px">What this means</h3>
+      <ul class="commentary" id="pg-comments" aria-live="polite"></ul>
+    </div>
+  </div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/playground.js"></script>
+</body>
+</html>

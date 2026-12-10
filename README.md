@@ -2,6 +2,8 @@
 
 **You see the tap. We build the plumbing.**
 
+🔗 **Live site: https://winstonlai.github.io/under-the-floorboards/**
+
 A visual, interactive guide that helps business users, stakeholders and other non-technical colleagues understand the complexity, trade-offs and decisions behind data engineering. The goal is that both sides can agree on data work with a shared understanding.
 
 ## What's inside

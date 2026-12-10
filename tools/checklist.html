@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirements Checklist</title>
+  <meta name="description" content="A plain-language brief for data requests that business and data teams fill in and agree on together.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="checklist" data-root="../">
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb no-print"><a href="../index.html">Home</a> / Tools</div>
+    <span class="eyebrow">Tool · Requirements checklist</span>
+    <h1>The data request brief</h1>
+    <p class="lead">Everything a data engineer needs to know, in plain language, on one page. Fill in what you can; blanks are fine, since they show what to discuss. Then copy or print it as the shared agreement for the work.</p>
+    <p class="small muted no-print">Your draft saves automatically in this browser only. Nothing is sent anywhere.</p>
+  </div>
+</section>
+
+<div class="progress-strip no-print">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <div class="small"><strong id="cl-count">0</strong> of <span id="cl-total">0</span> answered</div>
+        <div class="score-bar"><div id="cl-bar" style="width:0%"></div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" type="button" id="cl-copy">Copy as Markdown</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cl-print">Print / PDF</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cl-clear">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:32px;padding-bottom:72px;max-width:860px">
+  <form class="checklist-form" id="cl-form" onsubmit="return false"></form>
+  <div class="signoff">
+    <div>Requester (business) · name, date</div>
+    <div>Data team · name, date</div>
+  </div>
+  <p class="print-only small" style="margin-top:24px">Generated with Under the Floorboards: a shared language for business and data teams.</p>
+</div>
+</main>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/checklist.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under the Floorboards</title>
+  <meta name="description" content="A visual guide for business teams to the hidden work, trade-offs and decisions behind data engineering.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home" data-root="">
+
+<nav class="progress-rail" aria-label="Story progress">
+  <a href="#s-hero"><span>The tap &amp; the plumbing</span></a>
+  <a href="#s-iceberg"><span>"Just one column"</span></a>
+  <a href="#s-journey"><span>Journey of a number</span></a>
+  <a href="#s-definitions"><span>Same word, three answers</span></a>
+  <a href="#s-tradeoffs"><span>Trade-offs</span></a>
+  <a href="#s-after"><span>After launch</span></a>
+  <a href="#s-questions"><span>Why we ask</span></a>
+  <a href="#s-agree"><span>Let's agree</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="scene hero" id="s-hero">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">A guide for the people who use data</span>
+      <h1>You see the tap.<br><em>We build the plumbing.</em></h1>
+      <p class="lead">Every dashboard, report and "quick number" depends on a network of pipes, filters and tanks that nobody sees. This guide lifts the floorboards so we can plan the work together, with no mysteries on either side.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#s-iceberg">Start the 5-minute tour ↓</a>
+        <a class="btn btn-ghost" href="tools/estimator.html">Size my request</a>
+      </div>
+      <div class="hero-meta hide-present">
+        <span>For execs, PMs, analysts &amp; ops</span>
+        <span>No jargon (there's a <a href="tools/glossary.html">glossary</a> if needed)</span>
+        <span>Press <kbd>P</kbd> to present</span>
+      </div>
+    </div>
+    <div>
+      <svg class="house" id="house" viewBox="0 0 560 470" role="img" aria-labelledby="house-t house-d">
+        <title id="house-t">A house cross-section</title>
+        <desc id="house-d">Above the floor a person fills a glass labelled Dashboard from a tap. Under the floorboards, pipes carry data from sources such as a CRM, an app and spreadsheets through a filter, into a storage tank, and up to the tap.</desc>
+        <!-- ground / soil -->
+        <rect x="0" y="262" width="560" height="208" rx="18" fill="var(--bg-alt)"/>
+        <!-- house -->
+        <path d="M70 130 280 30l210 100" fill="none" stroke="var(--brick)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="92" y="126" width="376" height="128" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"/>
+        <rect x="380" y="70" width="34" height="50" fill="var(--brick)" opacity=".85"/>
+        <!-- window -->
+        <rect x="120" y="150" width="70" height="56" rx="4" fill="var(--pipe-soft)" stroke="var(--line-strong)" stroke-width="2"/>
+        <path d="M155 150v56M120 178h70" stroke="var(--line-strong)" stroke-width="2"/>
+        <!-- picture frame: chart -->
+        <rect x="222" y="148" width="86" height="58" rx="4" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+        <path d="M232 194l16-14 14 8 18-20 18 10" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- sink + tap -->
+        <rect x="350" y="214" width="96" height="14" rx="4" fill="var(--line-strong)"/>
+        <path d="M398 214v-38h-24v12" fill="none" stroke="var(--ink-soft)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="drip" cx="374" cy="194" r="4" fill="var(--water)"/>
+        <!-- glass -->
+        <path d="M362 214l4-22h18l4 22z" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="2"/>
+        <rect x="364" y="203" width="22" height="10" fill="var(--water)" opacity=".7"/>
+        <text x="375" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-soft)">"Dashboard"</text>
+        <!-- person -->
+        <circle cx="440" cy="160" r="12" fill="var(--sun)"/>
+        <path d="M440 174v34M440 186l-18 10M440 186l14 14M440 208l-10 18M440 208l10 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+        <!-- UNDER THE FLOOR -->
+        <g class="under">
+          <!-- sources -->
+          <g font-size="11" font-weight="700" fill="var(--ink)">
+            <rect x="24" y="300" width="74" height="30" rx="8" fill="var(--surface)" stroke="var(--pipe)" stroke-width="2"/><text x="61" y="319" text-anchor="middle">CRM</text>
+            <rect x="24" y="344" width="74" height="30" rx="8" fill="var(--surface)" stroke="var(--pipe)" stroke-width="2"/><text x="61" y="363" text-anchor="middle">App</text>
+            <rect x="24" y="388" width="74" height="30" rx="8" fill="var(--surface)" stroke="var(--pipe)" stroke-width="2"/><text x="61" y="407" text-anchor="middle">Spreadsheet</text>
+          </g>
+          <!-- pipes -->
+          <path d="M98 315h40v44h40M98 359h80M98 403h40v-44" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round" opacity=".25"/>
+          <path class="flow" d="M98 315h40v44h40M98 359h80M98 403h40v-44" fill="none" stroke="var(--water)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- filter -->
+          <rect x="178" y="330" width="70" height="60" rx="10" fill="var(--surface)" stroke="var(--leaf)" stroke-width="2.5"/>
+          <path d="M190 344h46M190 356h46M190 368h46M190 380h46" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- pipe to tank -->
+          <path d="M248 360h50" stroke="var(--pipe)" stroke-width="10" opacity=".25"/>
+          <path class="flow" d="M248 360h50" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/>
+          <!-- tank -->
+          <rect x="298" y="306" width="84" height="120" rx="14" fill="var(--surface)" stroke="var(--pipe)" stroke-width="2.5"/>
+          <rect x="300" y="352" width="80" height="72" rx="12" fill="var(--water)" opacity=".35"/>
+          <path d="M310 340h60" stroke="var(--line-strong)" stroke-width="2"/>
+          <!-- pipe up to tap -->
+          <path d="M382 330h16v-70" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round" opacity=".25"/>
+          <path class="flow" d="M382 330h16v-70" fill="none" stroke="var(--water)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- monitor gauge -->
+          <circle cx="470" cy="360" r="34" fill="var(--surface)" stroke="var(--sun)" stroke-width="2.5"/>
+          <path d="M448 368a24 24 0 0 1 44 0" fill="none" stroke="var(--line-strong)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M470 368l12-14" stroke="var(--brick)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="470" cy="368" r="4" fill="var(--ink)"/>
+          <path d="M436 360h-38" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="3 4"/>
+          <g class="label-under" font-size="11.5" font-weight="700" fill="var(--ink-soft)" text-anchor="middle">
+            <text x="61" y="442">Sources</text>
+            <text x="213" y="412">Cleaning</text>
+            <text x="340" y="446">Storage</text>
+            <text x="470" y="412">Monitoring</text>
+          </g>
+        </g>
+
+        <!-- FLOORBOARDS (lift on scroll) -->
+        <g>
+          <rect class="board" x="92"  y="254" width="76" height="14" rx="2" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="1.5"/>
+          <rect class="board" x="168" y="254" width="76" height="14" rx="2" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="1.5"/>
+          <rect class="board" x="244" y="254" width="76" height="14" rx="2" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="1.5"/>
+          <rect class="board" x="320" y="254" width="74" height="14" rx="2" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="1.5"/>
+          <rect class="board" x="394" y="254" width="74" height="14" rx="2" fill="var(--wood)" stroke="var(--wood-dark)" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <p class="lift-hint hide-present"><button class="btn btn-ghost btn-sm" id="lift-btn" type="button" aria-pressed="false">Lift the floorboards</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ICEBERG ============ -->
+<section class="scene alt" id="s-iceberg">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 1 · The request</span>
+      <h2>"Can you just add one column?"</h2>
+      <p class="lead">From the outside it looks like a 10-minute change. Most of the work sits below the waterline, and skipping it is how numbers end up wrong.</p>
+    </div>
+    <div class="grid-2">
+      <div class="iceberg-wrap reveal">
+        <svg class="iceberg" id="iceberg" data-inview viewBox="0 0 520 440" role="img" aria-labelledby="ice-t">
+          <title id="ice-t">An iceberg: the visible request is a small tip, the hidden work is a large mass underwater</title>
+          <rect x="0" y="0" width="520" height="120" fill="var(--pipe-soft)" opacity=".35" rx="16"/>
+          <rect x="0" y="118" width="520" height="322" fill="var(--pipe)" opacity=".16" rx="16"/>
+          <g class="waves"><path d="M0 120 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--pipe)" stroke-width="2.5" opacity=".6"/></g>
+          <!-- tip -->
+          <path d="M210 120 250 52l20 18 22-24 30 74z" fill="var(--surface)" stroke="var(--pipe)" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="266" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">+1 column</text>
+          <!-- body -->
+          <path d="M210 120 150 190 120 290 160 380 260 424 360 390 410 300 380 200 322 120z" fill="var(--surface)" opacity=".75" stroke="var(--pipe)" stroke-width="2.5" stroke-linejoin="round"/>
+          <g font-size="12.5" font-weight="650" fill="var(--ink)" text-anchor="middle">
+            <g class="hidden-item" style="transition-delay:.2s"><text x="266" y="160">Where does this data live?</text></g>
+            <g class="hidden-item" style="transition-delay:.4s"><text x="266" y="192">Can we access it? Is it personal?</text></g>
+            <g class="hidden-item" style="transition-delay:.6s"><text x="266" y="224">What exactly does it mean?</text></g>
+            <g class="hidden-item" style="transition-delay:.8s"><text x="266" y="256">Fill in 3 years of history (backfill)</text></g>
+            <g class="hidden-item" style="transition-delay:1s"><text x="266" y="288">Clean it: gaps, duplicates, formats</text></g>
+            <g class="hidden-item" style="transition-delay:1.2s"><text x="266" y="320">Will 14 other reports break?</text></g>
+            <g class="hidden-item" style="transition-delay:1.4s"><text x="266" y="352">Test, document, monitor</text></g>
+            <g class="hidden-item" style="transition-delay:1.6s"><text x="266" y="384">Keep it working forever</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="reveal d2">
+        <div class="request-bubble">"It's just one more field…"</div>
+        <ul class="hidden-list hide-present">
+          <li><strong>Find it</strong>The field may live in a system we don't connect to yet, or in three systems that disagree.</li>
+          <li><strong>Get permission</strong>Customer or employee data needs privacy and security review before anyone can see it.</li>
+          <li><strong>Define it</strong>"Region" might mean billing address, shipping address or sales territory. Each one gives a different answer.</li>
+          <li><strong>Backfill history</strong>A new column is empty for the past. Filling in years of history can take longer than the change itself.</li>
+          <li><strong>Protect what exists</strong>Other reports may depend on the same table, so we check, test and coordinate before changing it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>Small-looking requests are often small. When they aren't, it's because of what's under the surface, not because the team is slow.</p></div>
+    <a class="deeper hide-present" href="pages/lifecycle.html">See the full pipeline journey</a>
+  </div>
+</section>
+
+<!-- ============ 3. JOURNEY ============ -->
+<section class="scene" id="s-journey">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 2 · The journey of a number</span>
+      <h2>A number travels a long way to reach your dashboard</h2>
+      <p class="lead">Think of a package passing through six depots. At each one something can go missing, arrive late or get damaged. Press play to follow a single "revenue" figure.</p>
+    </div>
+    <div class="pipeline reveal">
+      <svg id="pipe-svg" viewBox="0 0 1000 220" role="img" aria-labelledby="pipe-t">
+        <title id="pipe-t">A pipeline with six stations: Source, Ingest, Clean, Model, Serve, Monitor. A data packet travels along it and problems appear at each station.</title>
+        <path id="pipe-path" d="M60 120 C 160 120, 160 60, 240 60 S 340 160, 420 160 S 520 60, 600 60 S 700 160, 780 160 S 880 120, 940 120" fill="none" stroke="var(--pipe)" stroke-width="18" stroke-linecap="round" opacity=".18"/>
+        <path d="M60 120 C 160 120, 160 60, 240 60 S 340 160, 420 160 S 520 60, 600 60 S 700 160, 780 160 S 880 120, 940 120" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g id="stations"></g>
+        <g id="leaks"></g>
+        <g id="packet">
+          <circle r="15" fill="var(--sun)" stroke="var(--surface)" stroke-width="3"/>
+          <text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">$</text>
+        </g>
+      </svg>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">
+        <button class="btn btn-primary btn-sm" id="pipe-play" type="button">▶ Play the journey</button>
+        <span class="small muted" id="pipe-status" aria-live="polite">Click a station or press play.</span>
+      </div>
+      <div class="stage-cards" id="stage-cards"></div>
+      <div class="stage-detail card flat" id="stage-detail" aria-live="polite"></div>
+    </div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>Each station is a place where quality can slip. Most engineering time goes into making every hand-off reliable, not into building the dashboard.</p></div>
+    <a class="deeper hide-present" href="pages/lifecycle.html">Explore each station in depth</a>
+  </div>
+</section>
+
+<!-- ============ 4. DEFINITIONS ============ -->
+<section class="scene alt" id="s-definitions">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 3 · Same word, three answers</span>
+      <h2>"How many active customers do we have?"</h2>
+      <p class="lead">Three teams ask the same question on the same day and get three different answers. Nobody is wrong; each team has its own definition.</p>
+    </div>
+    <div class="answers" data-inview id="answers">
+      <div class="card answer sales reveal"><div class="who">Sales</div><div class="num" data-count="1240">0</div><p class="rule">Anyone with an <strong>open contract</strong></p></div>
+      <div class="card answer fin reveal d1"><div class="who">Finance</div><div class="num" data-count="980">0</div><p class="rule">Anyone who <strong>paid an invoice</strong> in the last 90 days</p></div>
+      <div class="card answer mkt reveal d2"><div class="who">Marketing</div><div class="num" data-count="1610">0</div><p class="rule">Anyone who <strong>logged in</strong> in the last 30 days</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:40px">
+      <div class="reveal">
+        <div class="analogy"><strong>Analogy</strong><p>Ask three people to "bring a cup of rice" and you'll get a mug, a measuring cup and a teacup. The recipe only works once everyone uses the same cup.</p></div>
+      </div>
+      <div class="reveal d1">
+        <h3>That's why we ask:</h3>
+        <ul>
+          <li>Who counts? Who is excluded (test accounts, staff, refunds)?</li>
+          <li>Over what time window, and in which time zone?</li>
+          <li>Who owns the definition when teams disagree?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>Agreeing on a definition is a business decision, not a technical one. Engineers can build any definition, but they can't choose one for you.</p></div>
+    <a class="deeper hide-present" href="pages/quality.html">More on data quality &amp; definitions</a>
+  </div>
+</section>
+
+<!-- ============ 5. TRADE-OFFS ============ -->
+<section class="scene" id="s-tradeoffs">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 4 · Trade-offs</span>
+      <h2>Fast, cheap, good: pick two</h2>
+      <p class="lead">Every data request balances speed of delivery, cost and quality. Pushing one dial to the maximum moves the others. Tap two corners to see what you're trading away.</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal">
+        <svg class="triangle" id="triangle" viewBox="0 0 380 340" role="group" aria-label="Fast, cheap, good triangle. Choose two corners.">
+          <path d="M190 40 340 290H40z" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="3" stroke-linejoin="round"/>
+          <path id="tri-edge" d="" stroke="var(--brick)" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <g class="corner" data-k="fast" tabindex="0" role="button" aria-pressed="false"><circle cx="190" cy="40" r="34" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="3"/><text x="190" y="46" text-anchor="middle" font-weight="800" font-size="15" fill="var(--ink)">Fast</text></g>
+          <g class="corner" data-k="cheap" tabindex="0" role="button" aria-pressed="false"><circle cx="40" cy="290" r="34" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="3"/><text x="40" y="296" text-anchor="middle" font-weight="800" font-size="15" fill="var(--ink)">Cheap</text></g>
+          <g class="corner" data-k="good" tabindex="0" role="button" aria-pressed="false"><circle cx="340" cy="290" r="34" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="3"/><text x="340" y="296" text-anchor="middle" font-weight="800" font-size="15" fill="var(--ink)">Good</text></g>
+        </svg>
+        <p class="triangle-result" id="tri-result" aria-live="polite">Pick any two corners.</p>
+      </div>
+      <div class="reveal d1">
+        <div class="chart-box">
+          <p class="chart-title">How fresh does it need to be?</p>
+          <p class="chart-sub">Relative running cost and build effort as data gets fresher <span class="illustrative">illustrative</span></p>
+          <div class="chart-canvas"><canvas id="fresh-chart" aria-label="Line chart: cost and effort rise steeply as freshness moves from weekly to real-time"></canvas></div>
+        </div>
+        <div class="analogy"><strong>Analogy</strong><p>A weekly delivery van is cheap. A courier on call 24/7 for every single parcel is not. "Real-time" is the courier, so it's worth asking: do decisions really change minute by minute?</p></div>
+      </div>
+    </div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>"As fresh as possible" and "100% accurate" are not free. Tell us what decision the data supports and we'll suggest the cheapest setup that's good enough for it.</p></div>
+    <a class="deeper hide-present" href="tools/playground.html">Try the full trade-off playground</a>
+  </div>
+</section>
+
+<!-- ============ 6. AFTER LAUNCH ============ -->
+<section class="scene alt" id="s-after">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 5 · After launch</span>
+      <h2>Launch day is the beginning, not the end</h2>
+      <p class="lead">A pipeline is closer to a garden than a statue. Source systems change, volumes grow, people ask new questions, and someone has to keep it all running.</p>
+    </div>
+    <div class="grid-2">
+      <div class="chart-box reveal">
+        <p class="chart-title">Where a data team's time goes over a pipeline's life</p>
+        <p class="chart-sub">Typical shape, not a benchmark <span class="illustrative">illustrative</span></p>
+        <div class="chart-canvas"><canvas id="life-chart" aria-label="Doughnut chart: initial build is about a third; monitoring, fixes, change requests, upgrades and support make up the rest"></canvas></div>
+      </div>
+      <div class="vignette reveal d1" data-inview>
+        <div class="moon" aria-hidden="true"></div>
+        <div class="time">03:07</div>
+        <span class="alert">ALERT</span> <span style="opacity:.8">Nightly sales load failed</span>
+        <ol>
+          <li>A supplier renamed a column in their file, with no warning.</li>
+          <li>The pipeline stops on purpose rather than load bad numbers.</li>
+          <li>The on-call engineer gets paged, finds the cause, patches and re-runs.</li>
+          <li>08:30: the board report is correct, and nobody noticed a thing.</li>
+          <li>Follow-up: agree a "data contract" with the supplier so it doesn't happen again.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>Each new pipeline adds ongoing upkeep. Budget for running it, not only for building it, the same way you would for any building.</p></div>
+    <a class="deeper hide-present" href="pages/operations.html">See what "running it" involves</a>
+  </div>
+</section>
+
+<!-- ============ 7. QUESTIONS ============ -->
+<section class="scene" id="s-questions">
+  <div class="container">
+    <div class="scene-head reveal">
+      <span class="eyebrow">Scene 6 · Why we ask so many questions</span>
+      <h2>Every question saves a rebuild later</h2>
+      <p class="lead">Questions aren't red tape. Each one decides how the plumbing gets laid, and re-laying pipes after the floor is down is expensive. Tap a card to see why we ask.</p>
+    </div>
+    <div class="grid-3" id="qa-grid"></div>
+    <div class="takeaway reveal"><strong class="label">Exec takeaway</strong><p>Ten minutes answering questions up front can save weeks of rework. The <a href="tools/checklist.html">requirements checklist</a> covers all of them in one place.</p></div>
+  </div>
+</section>
+
+<!-- ============ 8. AGREE ============ -->
+<section class="scene alt agree" id="s-agree">
+  <div class="container">
+    <svg class="handshake reveal" viewBox="0 0 220 120" aria-hidden="true">
+      <path d="M10 70h40l30-20h30l40 20h60" fill="none" stroke="var(--line-strong)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 70l30 30c8 8 18 8 26 0l44-30" fill="var(--sun-soft)" stroke="var(--sun)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M80 50l24 22c6 6 14 6 20 0l26-22" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="110" cy="22" r="6" fill="var(--brick)"/><circle cx="86" cy="30" r="4" fill="var(--leaf)"/><circle cx="136" cy="30" r="4" fill="var(--sun)"/>
+    </svg>
+    <span class="eyebrow">Finale · Let's agree</span>
+    <h2>A good data request is a two-way deal</h2>
+    <p class="lead" style="margin:0 auto">Clear needs on one side and clear trade-offs on the other give you a plan both sides believe in.</p>
+    <div class="contract">
+      <div class="card reveal"><h4><span class="chip pipe">You</span> bring</h4><ul><li>The business decision this data supports</li><li>Agreed definitions and a named owner</li><li>How fresh and how accurate it must be, honestly</li><li>A deadline, and what happens if it slips</li></ul></div>
+      <div class="card reveal d1"><h4><span class="chip brick">We</span> bring</h4><ul><li>Options with clear trade-offs: cost, time, risk</li><li>An honest estimate, including the hidden work</li><li>Monitoring, so problems reach us before they reach you</li><li>Plain-language updates when things change</li></ul></div>
+      <div class="card reveal d2"><h4><span class="chip leaf">Together</span> we agree</h4><ul><li>What "done" and "correct" look like</li><li>What's in scope now vs later</li><li>Who to call when numbers look odd</li><li>When to revisit the setup</li></ul></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tools/checklist.html">Start a request brief</a>
+      <a class="btn btn-ghost" href="tools/estimator.html">Estimate a request</a>
+      <a class="btn btn-ghost" href="tools/playground.html">Play with trade-offs</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

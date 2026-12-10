@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Pipeline Journey</title>
+  <meta name="description" content="Follow data from source to dashboard and see where the engineering effort really goes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="lifecycle" data-root="../">
+<main id="main">
+
+<section class="page-hero">
+  <div class="container grid-2 wide-left">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">Home</a> / Deep dives</div>
+      <span class="eyebrow">Deep dive · The pipeline journey</span>
+      <h1>From farm to table: how data reaches you</h1>
+      <p class="lead">A data pipeline is like a restaurant supply chain. Ingredients come from many farms, get delivered, washed, cooked to a recipe, plated and served, while someone watches the kitchen for fires.</p>
+      <div class="toc">
+        <a class="chip pipe" href="#source">1 Source</a><a class="chip pipe" href="#ingest">2 Ingest</a><a class="chip leaf" href="#clean">3 Clean</a>
+        <a class="chip plum" href="#model">4 Model</a><a class="chip sun" href="#serve">5 Serve</a><a class="chip brick" href="#monitor">6 Monitor</a>
+        <a class="chip" href="#effort">Where effort goes</a>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 400 300" aria-hidden="true">
+      <!-- farm -->
+      <rect x="10" y="190" width="70" height="50" rx="6" fill="var(--leaf-soft)" stroke="var(--leaf)" stroke-width="2.5"/>
+      <path d="M10 190l35-30 35 30" fill="var(--brick-soft)" stroke="var(--brick)" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- truck -->
+      <g><rect x="100" y="200" width="56" height="30" rx="4" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="2.5"/><rect x="156" y="210" width="22" height="20" rx="3" fill="var(--pipe)"/><circle cx="116" cy="234" r="7" fill="var(--ink)"/><circle cx="166" cy="234" r="7" fill="var(--ink)"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;8 0;0 0" dur="2.4s" repeatCount="indefinite"/></g>
+      <!-- sink (clean) -->
+      <rect x="196" y="196" width="60" height="34" rx="6" fill="var(--surface)" stroke="var(--leaf)" stroke-width="2.5"/>
+      <path d="M210 196v-20h20" fill="none" stroke="var(--ink-soft)" stroke-width="4" stroke-linecap="round"/>
+      <!-- pot (model) -->
+      <path d="M270 200h60v24a10 10 0 0 1-10 10h-40a10 10 0 0 1-10-10z" fill="var(--plum-soft)" stroke="var(--plum)" stroke-width="2.5"/>
+      <path d="M290 190q5-10 0-20M310 190q5-10 0-20" stroke="var(--ink-faint)" stroke-width="2.5" fill="none" stroke-linecap="round"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></path>
+      <!-- plate (serve) -->
+      <ellipse cx="300" cy="110" rx="56" ry="16" fill="var(--surface)" stroke="var(--sun)" stroke-width="3"/>
+      <path d="M270 104q30-30 60 0" fill="var(--sun-soft)" stroke="var(--sun)" stroke-width="2.5"/>
+      <path d="M300 74v-8" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>
+      <!-- smoke alarm -->
+      <circle cx="80" cy="60" r="22" fill="var(--surface)" stroke="var(--brick)" stroke-width="2.5"/><circle cx="80" cy="60" r="5" fill="var(--brick)"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
+      <!-- flow arrows -->
+      <path d="M45 255 C 150 290, 260 290, 330 240 M330 190 C 360 160, 340 140, 320 126" fill="none" stroke="var(--line-strong)" stroke-width="2.5" stroke-dasharray="5 7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="stage-block reveal" id="source">
+      <div class="stage-badge"><span class="n">01</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="24" width="34" height="26" rx="6" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="3"/><rect x="54" y="14" width="34" height="26" rx="6" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="3"/><rect x="30" y="60" width="38" height="26" rx="6" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="3"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Source: where data is born</h2>
+        <p>Data starts life in the systems your teams use every day: the CRM, the online shop, the finance system, the ad platforms, and that one critical spreadsheet on someone's laptop. Each was built for its own job, not for reporting.</p>
+        <div class="analogy"><strong>Analogy</strong><p>Ten farms supply your restaurant. One delivers neatly labelled boxes, one uses handwritten notes, and one changes its crates every season without telling you.</p></div>
+        <h4>What often goes wrong</h4>
+        <ul class="fail-list"><li>Nobody knows which system is the "source of truth".</li><li>The system's owner changes something without warning.</li><li>Key information was never captured, e.g. which channel a sale came from.</li></ul>
+        <div class="callout ask"><h4>Questions we'll ask you</h4><ul><li>Which systems hold this information today, and who owns them?</li><li>If two systems disagree, which one wins?</li><li>Is any of it in spreadsheets or email attachments?</li></ul></div>
+      </div>
+    </div>
+
+    <div class="stage-block reveal" id="ingest">
+      <div class="stage-badge"><span class="n">02</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="34" width="54" height="34" rx="5" fill="var(--pipe-soft)" stroke="var(--pipe)" stroke-width="3"/><path d="M62 44h16l10 12v12H62z" fill="var(--pipe)"/><circle cx="24" cy="72" r="7" fill="var(--ink)"/><circle cx="74" cy="72" r="7" fill="var(--ink)"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Ingest: collecting it reliably</h2>
+        <p>We connect to each source and copy data into one central place on a schedule, or continuously. That sounds simple until you account for systems that are slow, rate-limited, briefly offline, or that send data late.</p>
+        <div class="analogy"><strong>Analogy</strong><p>A delivery truck that has to visit every farm on time, wait for late ones, avoid collecting the same box twice, and never lose a box on the way.</p></div>
+        <h4>What often goes wrong</h4>
+        <ul class="fail-list"><li>A file arrives late, or never, and the dashboard shows yesterday's numbers.</li><li>An API (the system's "service hatch") limits how fast we can pull data.</li><li>A re-run accidentally loads the same records twice.</li></ul>
+        <div class="callout you"><h4>What this means for you</h4><p style="margin:0">Connecting a new system is real work: credentials, security approval, testing and handling its quirks. Off-the-shelf connectors help, but each one still needs to be set up, paid for and monitored.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-block reveal" id="clean">
+      <div class="stage-badge"><span class="n">03</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M18 20h60l-22 30v26l-16 8V50z" fill="var(--leaf-soft)" stroke="var(--leaf)" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="30" r="3" fill="var(--leaf)"/><circle cx="54" cy="34" r="3" fill="var(--leaf)"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Clean: fixing the mess</h2>
+        <p>Raw data is messy. Dates come in different formats, names are spelled three ways, amounts use different currencies, and some records are missing or duplicated. Cleaning is often the biggest single chunk of work.</p>
+        <div class="analogy"><strong>Analogy</strong><p>Washing and sorting vegetables before cooking: throwing out the bad ones, merging duplicate deliveries, and converting "a handful" into grams.</p></div>
+        <div class="table-wrap" style="margin:16px 0">
+          <table><thead><tr><th>Raw</th><th>Problem</th><th>Cleaned</th></tr></thead>
+          <tbody>
+            <tr><td><code>03/04/2026</code></td><td>March 4 or April 3?</td><td><code>2026-04-03</code></td></tr>
+            <tr><td><code>ACME Ltd</code>, <code>Acme Limited</code></td><td>Same customer, two names</td><td><code>Acme Ltd</code> (one ID)</td></tr>
+            <tr><td><code>€120</code>, <code>$95</code></td><td>Mixed currencies</td><td><code>USD 130.20</code>, <code>USD 95.00</code></td></tr>
+            <tr><td>Order #881 ×2</td><td>Payment retry duplicated it</td><td>Order #881 ×1</td></tr>
+          </tbody></table>
+        </div>
+        <div class="callout ask"><h4>Questions we'll ask you</h4><ul><li>What should happen to records with missing or odd values: drop, flag or fix?</li><li>Which exchange rate and time zone should we use?</li><li>How much error is acceptable? 99%? 99.99%?</li></ul></div>
+      </div>
+    </div>
+
+    <div class="stage-block reveal" id="model">
+      <div class="stage-badge"><span class="n">04</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="14" width="68" height="68" rx="10" fill="var(--plum-soft)" stroke="var(--plum)" stroke-width="3"/><path d="M28 34h40M28 48h28M28 62h34" stroke="var(--plum)" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Model: applying business logic</h2>
+        <p>Here we turn clean data into business concepts: "active customer", "net revenue", "churn". We encode the rules once so every report uses the same recipe and nobody rebuilds it, slightly differently, in their own spreadsheet.</p>
+        <div class="analogy"><strong>Analogy</strong><p>The restaurant's recipe book. The same dish should taste the same whichever chef makes it.</p></div>
+        <h4>What often goes wrong</h4>
+        <ul class="fail-list"><li>Two teams want different definitions of the same word.</li><li>Business rules change (a new pricing plan, a reorganisation) and history has to be restated.</li><li>Logic hidden in old spreadsheets nobody fully understands.</li></ul>
+        <div class="callout you"><h4>What this means for you</h4><p style="margin:0">We'll ask for a <strong>definition owner</strong>: someone in the business who decides what a metric means. Engineers can build any definition, but choosing one is a business call.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-block reveal" id="serve">
+      <div class="stage-badge"><span class="n">05</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="20" width="76" height="50" rx="6" fill="var(--sun-soft)" stroke="var(--sun)" stroke-width="3"/><path d="M22 58l14-14 12 8 20-20" fill="none" stroke="var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 82h24M48 70v12" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Serve: delivering to you</h2>
+        <p>Finally the data reaches people and tools: dashboards, Excel exports, other applications, AI models. Each consumer has different needs for speed, format and security.</p>
+        <div class="analogy"><strong>Analogy</strong><p>Plating and serving. The same dish served to a table of two, a banquet of 500, or packed for takeaway needs different handling.</p></div>
+        <div class="callout ask"><h4>Questions we'll ask you</h4><ul><li>Who will use it, and in which tool?</li><li>Should different people see different rows (e.g. by region)?</li><li>How fast must it load, and how many people will use it at once?</li></ul></div>
+      </div>
+    </div>
+
+    <div class="stage-block reveal" id="monitor">
+      <div class="stage-badge"><span class="n">06</span>
+        <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="36" fill="var(--brick-soft)" stroke="var(--brick)" stroke-width="3"/><path d="M20 50h14l6-14 10 26 6-12h20" fill="none" stroke="var(--brick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="prose">
+        <h2>Monitor: keeping it healthy</h2>
+        <p>Pipelines run every day, unattended. We add automatic checks: did the data arrive? Is the volume normal? Do totals reconcile with the source? When something looks wrong we're alerted, ideally before you notice.</p>
+        <div class="analogy"><strong>Analogy</strong><p>Smoke alarms, fridge thermometers and a health inspector. Invisible when all is well, priceless when something goes wrong.</p></div>
+        <h4>What often goes wrong without it</h4>
+        <ul class="fail-list"><li>"Silent failures": nothing crashes, but numbers quietly go wrong.</li><li>Business users find the problem first, which costs trust.</li><li>Nobody knows which reports are affected when one table breaks.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="effort" style="background:var(--bg-alt)">
+  <div class="container grid-2">
+    <div class="prose reveal">
+      <span class="eyebrow">Where effort goes</span>
+      <h2>The dashboard is the smallest slice</h2>
+      <p>When people picture data work, they picture the chart at the end. In practice, most of the effort goes into understanding, collecting and cleaning the data, and making sure it keeps working.</p>
+      <p>Building the visual is usually quick. Making it <em>trustworthy</em> is what takes the time.</p>
+      <div class="callout you"><h4>What this means for you</h4><p style="margin:0">When an estimate feels long, ask which station is driving it. It's usually source access, cleaning or definitions, and those are often where you can help most.</p></div>
+    </div>
+    <div class="chart-box reveal d1">
+      <p class="chart-title">Effort on a typical new pipeline, by station</p>
+      <p class="chart-sub">Share of total effort <span class="illustrative">illustrative</span></p>
+      <div class="chart-canvas tall"><canvas id="effort-chart" aria-label="Bar chart of effort by station: cleaning and discovery are the largest; building the dashboard is the smallest"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><nav class="pager" aria-label="Deep dive navigation"><a class="next" href="tradeoffs.html"><span>Next deep dive</span><strong>Trade-offs →</strong></a></nav></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/pages.js"></script>
+</body>
+</html>

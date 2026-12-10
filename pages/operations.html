@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running the Pipes</title>
+  <meta name="description" content="What it takes to keep data running after launch: cloud cost, on-call, security and privacy, and technical debt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="operations" data-root="../">
+<main id="main">
+
+<section class="page-hero">
+  <div class="container grid-2 wide-left">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">Home</a> / Deep dives</div>
+      <span class="eyebrow">Deep dive · Running it</span>
+      <h1>A house needs upkeep, and so does data</h1>
+      <p class="lead">Once a pipeline is live it has to keep working every day, cost a sensible amount, stay secure and adapt as the business changes. Here's what happens after the ribbon-cutting.</p>
+      <div class="toc">
+        <a class="chip sun" href="#cost">Cloud cost</a><a class="chip brick" href="#oncall">When things break</a>
+        <a class="chip plum" href="#security">Security &amp; privacy</a><a class="chip pipe" href="#debt">Technical debt</a>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 400 280" aria-hidden="true">
+      <path d="M60 130 200 40l140 90" fill="none" stroke="var(--brick)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="80" y="126" width="240" height="120" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2.5"/>
+      <rect x="110" y="150" width="50" height="40" rx="4" fill="var(--pipe-soft)" stroke="var(--line-strong)" stroke-width="2"/>
+      <rect x="230" y="176" width="50" height="70" rx="4" fill="var(--wood)" opacity=".6"/>
+      <!-- ladder + wrench -->
+      <path d="M330 250l30-150M360 250l30-150" stroke="var(--wood-dark)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M335 225h30M341 195h30M347 165h30M353 135h30" stroke="var(--wood-dark)" stroke-width="4"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-15 60 220;15 60 220;-15 60 220" dur="1.6s" repeatCount="indefinite"/>
+        <path d="M60 220l-30 -30" stroke="var(--ink-soft)" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="186" r="10" fill="none" stroke="var(--ink-soft)" stroke-width="6"/></g>
+      <!-- gauge -->
+      <circle cx="200" cy="96" r="18" fill="var(--sun-soft)" stroke="var(--sun)" stroke-width="3"/>
+      <path d="M200 96l8-10" stroke="var(--brick)" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-40 200 96;40 200 96;-40 200 96" dur="3s" repeatCount="indefinite"/></path>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="cost">
+  <div class="container grid-2">
+    <div class="prose reveal">
+      <span class="chip sun">Cloud cost</span>
+      <h2 style="margin-top:10px">The meter is always running</h2>
+      <p>Modern data platforms are "pay as you go", like electricity. That's flexible, but every refresh, every query and every gigabyte stored adds to the bill. A dashboard that refreshes every minute and is opened by 500 people costs very differently from one refreshed daily for 5 people.</p>
+      <div class="analogy"><strong>Analogy</strong><p>Leaving every light and appliance on all day. Each one is cheap, but together they add up, and nobody notices until the bill arrives.</p></div>
+      <div class="callout you"><h4>What this means for you</h4><ul><li>We may suggest a slower refresh or a smaller history window to keep costs down.</li><li>Unused dashboards and tables still cost money. Tell us when something can be retired.</li><li>"Can I query everything, any time?" is a cost question as well as an access question.</li></ul></div>
+    </div>
+    <div class="cost-meter reveal d1">
+      <p class="chart-title" style="font-weight:700;margin:0">Try the meter</p>
+      <p class="chart-sub small muted" style="margin:0 0 6px">Relative monthly running cost <span class="illustrative">illustrative</span></p>
+      <svg class="meter-dial" viewBox="0 0 280 170" aria-hidden="true">
+        <path d="M30 140a110 110 0 0 1 220 0" fill="none" stroke="var(--bg-alt)" stroke-width="22" stroke-linecap="round"/>
+        <path d="M30 140a110 110 0 0 1 73 -103" fill="none" stroke="var(--leaf)" stroke-width="22" stroke-linecap="round" opacity=".8"/>
+        <path d="M110 34a110 110 0 0 1 60 0" fill="none" stroke="var(--sun)" stroke-width="22" opacity=".8"/>
+        <path d="M177 37a110 110 0 0 1 73 103" fill="none" stroke="var(--brick)" stroke-width="22" stroke-linecap="round" opacity=".8"/>
+        <g class="needle" id="needle"><path d="M140 140 L140 48" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="140" cy="140" r="10" fill="var(--ink)"/>
+      </svg>
+      <p class="meter-out" id="meter-out" aria-live="polite">×1</p>
+      <p class="small muted" style="text-align:center;margin:0 0 18px" id="meter-note">compared with a small daily report</p>
+      <div class="field"><label for="m-fresh">Refresh frequency <span class="range-value" id="m-fresh-v"></span></label><input type="range" id="m-fresh" min="0" max="4" value="1"><div class="range-labels"><span>Weekly</span><span>Real-time</span></div></div>
+      <div class="field"><label for="m-users">People using it <span class="range-value" id="m-users-v"></span></label><input type="range" id="m-users" min="0" max="4" value="1"><div class="range-labels"><span>5</span><span>5,000</span></div></div>
+      <div class="field" style="margin-bottom:0"><label for="m-hist">History kept <span class="range-value" id="m-hist-v"></span></label><input type="range" id="m-hist" min="0" max="4" value="1"><div class="range-labels"><span>3 months</span><span>10 years</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="oncall" style="background:var(--bg-alt)">
+  <div class="container grid-2">
+    <div class="prose reveal">
+      <span class="chip brick">When things break</span>
+      <h2 style="margin-top:10px">Pipelines break. The question is who notices first.</h2>
+      <p>Source systems go down, files arrive malformed, volumes spike on Black Friday. A well-run data team doesn't promise nothing will break. It promises to <strong>notice first, limit the damage and tell you clearly</strong>.</p>
+      <div class="analogy"><strong>Analogy</strong><p>A burst pipe at 3am. With a moisture sensor, someone shuts the valve within minutes. Without one, you find out when the ceiling comes down.</p></div>
+      <div class="callout you"><h4>What this means for you</h4><ul><li>Agree an <strong>SLA</strong> (a promise of when data will be ready and how fast issues get fixed). A 24/7 promise costs far more than a business-hours one.</li><li>Tell us which reports are business-critical so we protect those first.</li><li>When numbers look odd, report it. You're part of the alarm system.</li></ul></div>
+    </div>
+    <div class="reveal d1">
+      <h3>Anatomy of an incident</h3>
+      <div class="timeline">
+        <div class="t bad"><div class="when">02:14</div>Upstream system pushes a broken update. Order amounts arrive as text, not numbers.</div>
+        <div class="t"><div class="when">02:20</div>Automated quality check fails. The pipeline <em>stops on purpose</em> rather than publish bad numbers.</div>
+        <div class="t"><div class="when">02:21</div>On-call engineer is paged.</div>
+        <div class="t"><div class="when">02:45</div>Root cause found. A patch handles the new format; yesterday's data is re-run.</div>
+        <div class="t"><div class="when">07:30</div>Status note to stakeholders: "Sales dashboard delayed 1 hr; numbers verified."</div>
+        <div class="t good"><div class="when">08:30</div>Dashboard correct. Morning meeting unaffected.</div>
+        <div class="t"><div class="when">Next week</div>Post-incident review; agree a data contract with the source team.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="security">
+  <div class="container">
+    <div class="prose reveal">
+      <span class="chip plum">Security &amp; privacy</span>
+      <h2 style="margin-top:10px">Building codes for data</h2>
+      <p>Personal data (names, emails, health, salaries) is regulated, and mistakes can mean fines, lawsuits and lost customer trust. So we treat it like a building treats electrical wiring: behind walls, to code, with access only for qualified people.</p>
+    </div>
+    <div class="grid-4 reveal" style="margin-top:24px">
+      <div class="card"><div class="icon" style="background:var(--leaf-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M12 3v18"/></svg></div><h4>Public</h4><p class="small muted" style="margin:0">Published figures, marketing stats. Open to all staff.</p></div>
+      <div class="card"><div class="icon" style="background:var(--pipe-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pipe)" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></div><h4>Internal</h4><p class="small muted" style="margin:0">Sales totals, operations metrics. Employees with a business need.</p></div>
+      <div class="card"><div class="icon" style="background:var(--sun-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h4>Confidential</h4><p class="small muted" style="margin:0">Customer details, contracts. Named roles, logged access.</p></div>
+      <div class="card"><div class="icon" style="background:var(--brick-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--brick)" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h4>Restricted</h4><p class="small muted" style="margin:0">Health, salary, ID numbers. Masked by default, strict approval.</p></div>
+    </div>
+    <div class="grid-2 reveal" style="margin-top:28px;align-items:start">
+      <div class="callout you"><h4>What this means for you</h4><ul><li>Access to sensitive data may need approval. Plan for it in your timeline.</li><li>Often you don't need the raw personal data, just counts or anonymised IDs. Asking for less is faster.</li><li>We'll mask or remove fields you don't need.</li></ul></div>
+      <div class="callout ask"><h4>Questions we'll ask you</h4><ul><li>Does this involve personal or sensitive data?</li><li>Who exactly needs access, and to what level of detail?</li><li>How long must we keep it, and when must it be deleted?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="debt" style="background:var(--bg-alt)">
+  <div class="container grid-2">
+    <div class="prose reveal">
+      <span class="chip pipe">Technical debt</span>
+      <h2 style="margin-top:10px">Patching pipes vs re-plumbing</h2>
+      <p>Every shortcut taken to hit a deadline is like a loan: helpful now, with interest later. A few are fine. Pile them up and the team spends more time keeping old patches alive than building new things.</p>
+      <div class="analogy"><strong>Analogy</strong><p>Fixing each leak with tape is quick. After the twentieth leak you're spending every weekend with tape, and a full re-plumb that once looked expensive now looks like a bargain.</p></div>
+      <div class="callout you"><h4>What this means for you</h4><p style="margin:0">When we ask for time to "refactor" or "pay down debt", we're asking to re-plumb so future requests get faster and safer. A healthy team typically reserves a slice of every quarter for it.</p></div>
+    </div>
+    <div class="chart-box reveal d1">
+      <p class="chart-title">Cumulative effort over time</p>
+      <p class="chart-sub">Quick patches vs doing it properly <span class="illustrative">illustrative</span></p>
+      <div class="chart-canvas tall"><canvas id="debt-chart" aria-label="Line chart: quick patches start cheaper but cumulative effort overtakes the proper build after a few quarters"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><nav class="pager" aria-label="Deep dive navigation"><a href="quality.html"><span>Previous</span><strong>← Quality &amp; definitions</strong></a><a class="next" href="../tools/estimator.html"><span>Try a tool</span><strong>Request estimator →</strong></a></nav></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/pages.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@ Verify changes in a real browser (check the console for errors, light and dark t
 - `data-page`: the id used to highlight the current nav item (`home` also enables presenter mode)
 - `data-root`: the relative prefix to the site root (`""` for `index.html`, `"../"` for `pages/*` and `tools/*`)
 
-To add a page, create the HTML with those attributes and add an entry to `nav` in `main.js`. The footer picks it up automatically.
+To add a page, create the HTML with those attributes, link `assets/img/favicon.svg` in its `<head>` (prefixed like `data-root`), and add an entry to `nav` in `main.js`. The footer picks it up automatically.
 
 **Script order per page:** Chart.js 4.4.1 (cdnjs, only on pages with charts) → `main.js` → page script. `main.js` exposes `window.UTF`. Page scripts use it, so don't duplicate:
 - `store`: localStorage get/set/del wrapped in try/catch

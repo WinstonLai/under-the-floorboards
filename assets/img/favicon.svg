@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.5 3.5 27 27">
+  <!-- Same mark as icons.logo in assets/js/main.js. A favicon can't read the site's CSS variables, so the colours are copied here. -->
+  <style>
+    .roof { stroke: #c8553d; }
+    .pipe { stroke: #2f6f8f; }
+    .wood { fill: #b7895a; }
+    .grain { stroke: #8a6440; }
+    .drop { fill: #5aa9d6; }
+    @media (prefers-color-scheme: dark) {
+      .roof { stroke: #e8765d; }
+      .pipe { stroke: #6fb1d3; }
+      .wood { fill: #a77b4f; }
+      .grain { stroke: #7a5838; }
+      .drop { fill: #7cc1e8; }
+    }
+  </style>
+  <path class="roof" d="M4 15 16 5l12 10" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="wood" x="7" y="14" width="18" height="6" rx="1"/>
+  <path class="grain" d="M7 17h18" stroke-width="1"/>
+  <path class="pipe" d="M10 20v5h12v-3" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="drop" cx="22" cy="28.5" r="1.6"/>
+</svg>

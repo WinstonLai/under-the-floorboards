@@ -163,8 +163,55 @@
       const list = scenes(); const i = Math.max(0, Math.min(list.length - 1, current() + dir));
       list[i].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
-    function updateHud() { hud.querySelector("#hud-pos").textContent = `${current() + 1} / ${scenes().length}`; }
+    function updateHud() { shown = current(); hud.querySelector("#hud-pos").textContent = `${shown + 1} / ${scenes().length}`; }
+    /* Fit each scene to the window like a slide: lay its container out at several widths, keep
+       the width that allows the largest scale, and apply that scale. Wider layouts are shorter,
+       so this adapts to any screen shape. Small screens, and scenes that would shrink until
+       unreadable, get .scene-flow instead: natural size, scrolling if needed. */
+    const FIT = { minViewport: 880, minWidth: 1040, maxWidth: 1800, step: 40, minScale: 0.6 };
+    function fitScene(scene) {
+      const box = scene.querySelector(":scope > .container");
+      scene.classList.remove("scene-flow");
+      box.style.width = box.style.transform = "";
+      if (!body.classList.contains("presenting")) return;
+      const cs = getComputedStyle(scene);
+      const availW = scene.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const availH = scene.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      let best = { scale: 0, width: 0 };
+      if (window.innerWidth >= FIT.minViewport) {
+        for (let width = FIT.minWidth; width <= FIT.maxWidth; width += FIT.step) {
+          box.style.width = `${width}px`;
+          const scale = Math.min(availW / width, availH / box.offsetHeight);
+          if (scale > best.scale) best = { scale, width };
+        }
+      }
+      if (best.scale < FIT.minScale) {
+        box.style.width = "";
+        scene.classList.add("scene-flow");
+        return;
+      }
+      box.style.width = `${best.width}px`;
+      box.style.transform = `scale(${best.scale})`;
+    }
+    function fitAll() { scenes().forEach(fitScene); }
+    function jumpTo(i) { scenes()[i].scrollIntoView({ behavior: "instant", block: "start" }); }
+
+    let shown = 0;   // scene on screen, so a resize can return to it
+    window.addEventListener("resize", () => {
+      if (!body.classList.contains("presenting")) return;
+      const i = shown;
+      fitAll(); jumpTo(i); updateHud();
+    });
+    // Refit when content changes size (web fonts arriving, scenes filled in by home.js)
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(entries => {
+        if (body.classList.contains("presenting")) entries.forEach(en => fitScene(en.target.parentElement));
+      });
+      scenes().forEach(s => ro.observe(s.querySelector(":scope > .container")));
+    }
+
     function setPresent(on) {
+      const i = current();   // stay on the same scene when the layout changes
       body.classList.toggle("presenting", on);
       document.documentElement.classList.toggle("presenting", on);
       presentBtn.setAttribute("aria-pressed", String(on));
@@ -173,6 +220,7 @@
       history.replaceState(null, "", url);
       // reveal everything so nothing is hidden mid-talk
       if (on) document.querySelectorAll(".reveal, [data-inview]").forEach(el => el.classList.add("in"));
+      fitAll(); jumpTo(i);
       updateHud();
     }
     presentBtn.addEventListener("click", () => setPresent(!body.classList.contains("presenting")));
@@ -243,6 +291,7 @@
     Chart.defaults.plugins.tooltip.padding = 10;
     Chart.defaults.plugins.tooltip.cornerRadius = 8;
     Chart.defaults.maintainAspectRatio = false;
+    Chart.defaults.devicePixelRatio = Math.max(2, window.devicePixelRatio || 1);   // stay sharp when presenter mode scales up
     if (reduceMotion) Chart.defaults.animation = false;
   }
   /** Build a chart and rebuild it when the theme changes. factory(palette) returns a Chart config. */

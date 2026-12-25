@@ -358,6 +358,8 @@ input[type="range"] { width: 100%; accent-color: var(--brick); height: 28px; }
 .stage-card h4 { margin: 4px 0 4px; }
 .stage-card p { margin: 0; font-size: .88rem; color: var(--ink-soft); }
 .stage-detail { margin-top: 18px; min-height: 120px; }
+.stage-panel { display: none; }
+.stage-panel.active { display: block; }
 .leak { animation: leakpop .5s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
 @keyframes leakpop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
@@ -517,15 +519,33 @@ input[type="range"] { width: 100%; accent-color: var(--brick); height: 28px; }
 /* ==========================================================================
    Presenter mode
    ========================================================================== */
-body.presenting { font-size: 20px; }
-body.presenting .scene { min-height: calc(100vh - 62px); display: flex; align-items: center; scroll-snap-align: start; padding: 48px 0; }
-body.presenting .scene > .container { width: 100%; }
-body.presenting .hide-present, body.presenting .progress-rail, body.presenting .site-footer { display: none !important; }
-html.presenting { scroll-snap-type: y mandatory; scroll-padding-top: 62px; }
-body.presenting .takeaway { font-size: 1.1em; margin-top: 20px; }
-body.presenting .scene-head { margin-bottom: 24px; }
-body.presenting .deeper { display: none; }
-body.presenting .chart-canvas { height: 260px; }
+/* Each scene is a slide exactly one window tall; main.js (fitScene) sets the container's width and scale. */
+html.presenting { scroll-snap-type: y mandatory; scrollbar-width: none; }
+html.presenting::-webkit-scrollbar { display: none; }
+body.presenting .site-header, body.presenting .hide-present, body.presenting .progress-rail, body.presenting .site-footer { display: none !important; }
+body.presenting .scene {
+  height: 100vh; height: 100dvh; padding: 32px 40px 72px; /* bottom leaves room for the controls */
+  display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start;
+}
+body.presenting .scene > .container { flex: none; max-width: none; margin: 0; padding: 0; }
+/* Small screens: natural size, scroll within the scene */
+body.presenting .scene.scene-flow { height: auto; min-height: 100vh; min-height: 100dvh; padding: 32px 0 88px; }
+body.presenting .scene-flow > .container { width: 100%; max-width: var(--maxw); padding: 0 16px; }
+
+/* Slide layout: use the width, save height */
+body.presenting .scene-head { max-width: none; margin-bottom: 24px; }
+body.presenting .scene-head .lead { max-width: 100ch; margin-bottom: 0; }
+body.presenting .takeaway { max-width: none; margin-top: 24px; font-size: 1.1em; }
+body.presenting .grid-2 > * { min-width: 0; }
+@media (min-width: 880px) {
+  body.presenting #s-iceberg .grid-2 { grid-template-columns: 560px auto; justify-content: center; } /* the list beside it is hidden */
+}
+body.presenting .chart-canvas { height: 250px; }
+body.presenting .pipeline svg { max-height: 230px; }
+body.presenting .stage-cards { display: none; } /* the numbered stations in the diagram do the same job */
+body.presenting .stage-detail { display: grid; }
+body.presenting .stage-panel { display: block; grid-area: 1 / 1; visibility: hidden; }
+body.presenting .stage-panel.active { visibility: visible; }
 .present-hud { display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 6px 8px 6px 16px; align-items: center; gap: 10px; font-size: .88rem; box-shadow: var(--shadow-lg); }
 body.presenting .present-hud { display: flex; }
 .present-hud button { background: color-mix(in srgb, var(--bg) 18%, transparent); color: var(--bg); border: 0; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; }

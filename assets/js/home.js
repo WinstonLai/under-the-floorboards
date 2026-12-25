@@ -76,6 +76,16 @@
     btn.innerHTML = `<div class="num">Station ${i + 1}</div><h4>${s.name}</h4><p>${s.short}</p>`;
     btn.addEventListener("click", () => select(i));
     cardsEl.appendChild(btn);
+
+    // One panel per station; presenter mode stacks them so the slide keeps one size throughout
+    const panel = document.createElement("div");
+    panel.className = "stage-panel";
+    panel.innerHTML = `
+      <h3 style="margin-bottom:6px">${i + 1}. ${s.name} <span class="chip brick">⚠ ${s.leak}</span></h3>
+      <p class="muted" style="margin-bottom:10px"><em>${s.analogy}</em></p>
+      <p style="margin-bottom:8px"><strong>What can go wrong:</strong> ${s.detail}</p>
+      <p style="margin:0"><strong>What we build to prevent it:</strong> ${s.we}</p>`;
+    detailEl.appendChild(panel);
   });
 
   function placePacket(len) {
@@ -97,14 +107,9 @@
   }
 
   function select(i) {
-    const s = stages[i];
     cardsEl.querySelectorAll(".stage-card").forEach((c, j) => c.classList.toggle("active", j === i));
     placePacket(stopAt[i]);
-    detailEl.innerHTML = `
-      <h3 style="margin-bottom:6px">${i + 1}. ${s.name} <span class="chip brick">⚠ ${s.leak}</span></h3>
-      <p class="muted" style="margin-bottom:10px"><em>${s.analogy}</em></p>
-      <p style="margin-bottom:8px"><strong>What can go wrong:</strong> ${s.detail}</p>
-      <p style="margin:0"><strong>What we build to prevent it:</strong> ${s.we}</p>`;
+    detailEl.querySelectorAll(".stage-panel").forEach((d, j) => d.classList.toggle("active", j === i));
   }
   select(0);
 

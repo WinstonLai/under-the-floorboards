@@ -15,12 +15,12 @@ python3 -m http.server 8000          # serve locally, then open http://localhost
 for f in assets/js/*.js assets/js/data/*.js; do node --check "$f"; done   # JS syntax check
 ```
 
-Verify changes in a real browser (check the console for errors, light and dark themes, presenter mode on the home page, and phone width around 390px with no horizontal scroll). If a localhost port shows another project's page, the browser has cached it, so use a different port.
+Verify changes in a real browser (check the console for errors, light and dark themes, presenter mode on the home page and deep dives, and phone width around 390px with no horizontal scroll). If a localhost port shows another project's page, the browser has cached it, so use a different port.
 
 ## Architecture
 
 **Shared shell injected by JS.** `assets/js/main.js` builds the header, nav, footer and skip link on every page from the `nav` array at its top. Pages contain only `<main>`. Every page's `<body>` must set:
-- `data-page`: the id used to highlight the current nav item (`home` also enables presenter mode)
+- `data-page`: the id used to highlight the current nav item (e.g. `home`)
 - `data-root`: the relative prefix to the site root (`""` for `index.html`, `"../"` for `pages/*` and `tools/*`)
 
 To add a page, create the HTML with those attributes, link `assets/img/favicon.svg` in its `<head>` (prefixed like `data-root`), and add an entry to `nav` in `main.js`. The footer picks it up automatically.
@@ -46,7 +46,7 @@ Page scripts:
 - SVG gotcha: a CSS `transform` (including keyframe animations) **overrides** an SVG element's `transform="translate(...)"` attribute. Put the position on an outer `<g>` and the CSS animation on an inner `<g>`.
 - `prefers-reduced-motion` is respected globally in CSS and via `UTF.reduceMotion` in JS animations.
 
-**Home page presenter mode.** Each `<section class="scene">` is one slide. `P` or the header button toggles it (`?present=1` in the URL persists it), and arrow keys move between scenes. Add `.hide-present` to anything too long or decorative for a live walkthrough. Each scene is exactly one window tall: `fitScene` in `main.js` picks the container width and scale that best fill the window, so don't hand-tune font sizes for presenting. The more content a scene has, the smaller it renders. Below 880px wide, or if the scale would drop under 0.6, the scene gets `.scene-flow` and scrolls at natural size. Content that changes while presenting should reserve its largest size (see `.stage-panel`), otherwise the slide rescales mid-talk.
+**Presenter mode (home page and the four deep dives).** Any page containing `.scene` (home) or `.slide` (deep dives) gets the presenter button; tools and the glossary deliberately have none. Each such element is one slide and needs a direct child `.container` or `.slide-box`, which is the part that gets scaled. `.slide-box` is `display: contents` outside presenter mode, so it never affects the web layout. `.slide` has no styles of its own either: scope slide styling under `body.presenting`. `P` or the header button toggles it (`?present=1` in the URL persists it), and arrow keys move between scenes. Add `.hide-present` to anything too long or decorative for a live walkthrough. Each scene is exactly one window tall: `fitScene` in `main.js` picks the container width and scale that best fill the window, so don't hand-tune font sizes for presenting. The more content a scene has, the smaller it renders. Below 880px wide, or if the scale would drop under 0.6, the scene gets `.scene-flow` and scrolls at natural size. Content that changes while presenting should reserve its largest size (see `.stage-panel`, `#ripple-status`), otherwise the slide rescales mid-talk.
 
 **Editable content lives in data files** so non-developers can change it without touching logic:
 - `assets/js/data/glossary-data.js`: `window.GLOSSARY` entries with `term`, optional `aka`, `def`, `ana` (analogy) and `care` (why you should care)

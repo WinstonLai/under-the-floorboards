@@ -64,6 +64,9 @@
     }).join("");
   }
 
+  const SLIDES = ".scene, .slide";   // presenter mode is offered on any page that has these
+  const hasSlides = !!document.querySelector(SLIDES);
+
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
@@ -71,7 +74,7 @@
       <a class="brand" href="${root}index.html">${icons.logo}<span>Under the Floorboards</span></a>
       <nav class="nav" aria-label="Main">
         <ul class="nav-links" id="nav-links">${navHTML()}</ul>
-        ${page === "home" ? `<button class="icon-btn" id="present-btn" type="button" aria-pressed="false" title="Presenter mode (P)" aria-label="Presenter mode">${icons.present}</button>` : ""}
+        ${hasSlides ? `<button class="icon-btn" id="present-btn" type="button" aria-pressed="false" title="Presenter mode (P)" aria-label="Presenter mode">${icons.present}</button>` : ""}
         <button class="icon-btn" id="theme-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
         <button class="icon-btn menu-toggle" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">${icons.menu}</button>
       </nav>
@@ -144,10 +147,11 @@
   document.querySelectorAll(".reveal").forEach(el => onVisible(el, t => t.classList.add("in"), { threshold: 0.12 }));
   document.querySelectorAll("[data-inview]").forEach(el => onVisible(el, t => t.classList.add("in"), { threshold: 0.3 }));
 
-  /* ---------------- Presenter mode (home) ---------------- */
+  /* ---------------- Presenter mode ---------------- */
   const presentBtn = header.querySelector("#present-btn");
   if (presentBtn) {
-    const scenes = () => Array.from(document.querySelectorAll(".scene"));
+    const scenes = () => Array.from(document.querySelectorAll(SLIDES));
+    const slideBox = scene => scene.querySelector(":scope > .container, :scope > .slide-box");   // the part that gets scaled
     const hud = document.createElement("div");
     hud.className = "present-hud";
     hud.innerHTML = `<span id="hud-pos">1 / 1</span><button type="button" data-dir="-1" aria-label="Previous scene">←</button><button type="button" data-dir="1" aria-label="Next scene">→</button><button type="button" class="exit">Exit</button>`;
@@ -170,7 +174,7 @@
        unreadable, get .scene-flow instead: natural size, scrolling if needed. */
     const FIT = { minViewport: 880, minWidth: 1040, maxWidth: 1800, step: 40, minScale: 0.6 };
     function fitScene(scene) {
-      const box = scene.querySelector(":scope > .container");
+      const box = slideBox(scene);
       scene.classList.remove("scene-flow");
       box.style.width = box.style.transform = "";
       if (!body.classList.contains("presenting")) return;
@@ -207,7 +211,7 @@
       const ro = new ResizeObserver(entries => {
         if (body.classList.contains("presenting")) entries.forEach(en => fitScene(en.target.parentElement));
       });
-      scenes().forEach(s => ro.observe(s.querySelector(":scope > .container")));
+      scenes().forEach(s => ro.observe(slideBox(s)));
     }
 
     function setPresent(on) {
@@ -229,12 +233,19 @@
       if (b.classList.contains("exit")) setPresent(false); else go(Number(b.dataset.dir));
     });
     document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;   // leave browser shortcuts such as print alone
       if (e.target.closest("input, textarea, select")) return;
+      if (e.key === " " && e.target.closest("button")) return;   // Space presses the focused button
       if (e.key === "p" || e.key === "P") { setPresent(!body.classList.contains("presenting")); return; }
       if (!body.classList.contains("presenting")) return;
       if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
       if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
       if (e.key === "Escape") setPresent(false);
+    });
+    // After dragging a slider, give the arrow keys back to the slides
+    document.addEventListener("pointerup", () => {
+      const el = document.activeElement;
+      if (body.classList.contains("presenting") && el && el.matches('input[type="range"]')) el.blur();
     });
     window.addEventListener("scroll", () => { if (body.classList.contains("presenting")) updateHud(); }, { passive: true });
     if (new URLSearchParams(location.search).get("present") === "1") setPresent(true);
@@ -301,7 +312,12 @@
     function build() {
       applyChartDefaults();
       if (holder.chart) holder.chart.destroy();
-      holder.chart = new Chart(canvas, factory(palette()));
+      const chart = holder.chart = new Chart(canvas, factory(palette()));
+      /* When not told a size, Chart.js measures the box as drawn on screen, which is wrong while
+         presenter mode scales it. Use the unscaled layout size instead. */
+      const box = canvas.parentElement, resize = chart.resize.bind(chart);
+      chart.resize = (w, h) => resize(w ?? box.clientWidth, h ?? box.clientHeight);
+      chart.resize();
     }
     build();
     themeListeners.push(build);

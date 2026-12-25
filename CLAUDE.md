@@ -46,7 +46,7 @@ Page scripts:
 - SVG gotcha: a CSS `transform` (including keyframe animations) **overrides** an SVG element's `transform="translate(...)"` attribute. Put the position on an outer `<g>` and the CSS animation on an inner `<g>`.
 - `prefers-reduced-motion` is respected globally in CSS and via `UTF.reduceMotion` in JS animations.
 
-**Home page presenter mode.** Each `<section class="scene">` is one slide. `P` or the header button toggles it (`?present=1` in the URL persists it), and arrow keys move between scenes. Add `.hide-present` to anything too long or decorative for a live walkthrough. Scenes must fit one viewport when presenting.
+**Home page presenter mode.** Each `<section class="scene">` is one slide. `P` or the header button toggles it (`?present=1` in the URL persists it), and arrow keys move between scenes. Add `.hide-present` to anything too long or decorative for a live walkthrough. Each scene is exactly one window tall: `fitScene` in `main.js` picks the container width and scale that best fill the window, so don't hand-tune font sizes for presenting. The more content a scene has, the smaller it renders. Below 880px wide, or if the scale would drop under 0.6, the scene gets `.scene-flow` and scrolls at natural size. Content that changes while presenting should reserve its largest size (see `.stage-panel`), otherwise the slide rescales mid-talk.
 
 **Editable content lives in data files** so non-developers can change it without touching logic:
 - `assets/js/data/glossary-data.js`: `window.GLOSSARY` entries with `term`, optional `aka`, `def`, `ana` (analogy) and `care` (why you should care)

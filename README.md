@@ -10,7 +10,7 @@ A visual, interactive guide that helps business users, stakeholders and other no
 
 | Page | Purpose |
 |---|---|
-| `index.html` | A 5-minute illustrated story: the hidden work, the journey of a number, definitions, trade-offs, life after launch, why we ask questions. Includes **presenter mode** (press `P` or click the screen icon) for live meetings. |
+| `index.html` | A 5-minute illustrated story: the hidden work, the journey of a number, definitions, trade-offs, life after launch, why we ask questions. Includes **presenter mode** (press `P` or click the screen icon) for live meetings, also available on the four deep dives in `pages/`. |
 | `pages/lifecycle.html` | Deep dive: source → ingest → clean → model → serve → monitor (restaurant supply-chain analogy). |
 | `pages/tradeoffs.html` | Deep dive: freshness vs cost, speed vs quality, build vs buy, flexibility vs governance. Interactive seesaws. |
 | `pages/quality.html` | Deep dive: six data-quality checks, metric definitions, the "ripple effect" lineage demo, cost of late fixes. |

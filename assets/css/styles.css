@@ -519,18 +519,32 @@ input[type="range"] { width: 100%; accent-color: var(--brick); height: 28px; }
 /* ==========================================================================
    Presenter mode
    ========================================================================== */
-/* Each scene is a slide exactly one window tall; main.js (fitScene) sets the container's width and scale. */
+/* Each scene (home) or .slide (deep dives) is exactly one window tall; main.js (fitScene) sets its inner box's width and scale. */
+.slide-box { display: contents; } /* only matters while presenting: the inner box of a slide that has no .container */
 html.presenting { scroll-snap-type: y mandatory; scrollbar-width: none; }
 html.presenting::-webkit-scrollbar { display: none; }
 body.presenting .site-header, body.presenting .hide-present, body.presenting .progress-rail, body.presenting .site-footer { display: none !important; }
-body.presenting .scene {
+body.presenting :is(.scene, .slide) {
   height: 100vh; height: 100dvh; padding: 32px 40px 72px; /* bottom leaves room for the controls */
   display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start;
 }
-body.presenting .scene > .container { flex: none; max-width: none; margin: 0; padding: 0; }
+body.presenting :is(.scene, .slide) > :is(.container, .slide-box) { flex: none; max-width: none; margin: 0; padding: 0; }
 /* Small screens: natural size, scroll within the scene */
-body.presenting .scene.scene-flow { height: auto; min-height: 100vh; min-height: 100dvh; padding: 32px 0 88px; }
-body.presenting .scene-flow > .container { width: 100%; max-width: var(--maxw); padding: 0 16px; }
+body.presenting :is(.scene, .slide).scene-flow { height: auto; min-height: 100vh; min-height: 100dvh; padding: 32px 0 88px; }
+body.presenting .scene-flow > :is(.container, .slide-box) { width: 100%; max-width: var(--maxw); padding: 0 16px; }
+
+/* Deep dives */
+body.presenting .slide { border: 0; }
+body.presenting .section:has(.slide) { padding: 0; border: 0; } /* the section wrapping the pipeline stations */
+body.presenting .section:has(.slide) > .container { max-width: none; padding: 0; }
+body.presenting .slide-box { display: grid; gap: 28px; }
+body.presenting .slide .prose { max-width: none !important; }
+/* Room for the longest live text, so the slide keeps one size throughout */
+body.presenting #ripple-status { min-height: 6.6em; }
+body.presenting #meter-note { min-height: 3.3em; }
+@media (min-width: 880px) {
+  body.presenting .slide-box { grid-template-columns: 220px 1fr; }
+}
 
 /* Slide layout: use the width, save height */
 body.presenting .scene-head { max-width: none; margin-bottom: 24px; }
